@@ -1,0 +1,13 @@
+# internal notes for AI assistants, not published
+AGENTS.md
+
+# build output
+/dist/
+*.plasmoid
+*.tar.gz
+
+# editor / system files
+*~
+*.swp
+.directory
+.DS_Store

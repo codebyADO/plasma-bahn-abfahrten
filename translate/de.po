@@ -1,0 +1,398 @@
+# German translations for plasma_applet_io.github.codebyado.bahnabfahrten package.
+# This file is distributed under the same license as the plasma_applet_io.github.codebyado.bahnabfahrten package (GPL-3.0-or-later).
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version:  plasma_applet_io.github.codebyado.bahnabfahrten\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-24 22:47+0100\n"
+"PO-Revision-Date: 2026-11-21 20:18+0100\n"
+"Last-Translator: ADO\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../contents/config/config.qml:8
+msgid "General"
+msgstr "Allgemein"
+
+#: ../contents/ui/Tr.qml:13
+msgctxt ""
+"ISO 639-2 language code for the messages of the DB API (deu = German, eng = "
+"English); keep eng if the language is not offered by the DB"
+msgid "eng"
+msgstr "deu"
+
+#: ../contents/ui/Tr.qml:18
+msgid "Reason: %1"
+msgstr "Grund: %1"
+
+#: ../contents/ui/Tr.qml:19
+msgid "Notice: %1"
+msgstr "Hinweis: %1"
+
+#: ../contents/ui/Tr.qml:20
+msgid "Replacement service"
+msgstr "Ersatzverkehr"
+
+#: ../contents/ui/Tr.qml:21
+msgid "Destination changed: %1 instead of %2"
+msgstr "Ziel geändert: %1 statt %2"
+
+#: ../contents/ui/Tr.qml:22
+msgid "Platform changed: %1 instead of %2"
+msgstr "Gleis geändert: %1 statt %2"
+
+#: ../contents/ui/Tr.qml:23
+msgid "Stop cancelled: %1"
+msgstr "Halt entfällt: %1"
+
+#: ../contents/ui/Tr.qml:24
+msgid "Further disruption possible later on the route"
+msgstr "Störung im weiteren Verlauf möglich"
+
+#: ../contents/ui/Tr.qml:25
+msgid "%1 (cancelled)"
+msgstr "%1 (entfällt)"
+
+#: ../contents/ui/Tr.qml:28
+msgid "on time"
+msgstr "pünktlich"
+
+#: ../contents/ui/Tr.qml:29
+msgid "cancelled"
+msgstr "fällt aus"
+
+#: ../contents/ui/Tr.qml:30
+msgctxt "abbreviation of platform in the departure list"
+msgid "Pl. %1"
+msgstr "Gl. %1"
+
+#: ../contents/ui/Tr.qml:33
+msgid "Departure at %1"
+msgstr "Abfahrt um %1 Uhr"
+
+#: ../contents/ui/Tr.qml:34
+msgid "expected at %1"
+msgstr "voraussichtlich %1 Uhr"
+
+#: ../contents/ui/Tr.qml:35
+msgid "%1 minute late"
+msgid_plural "%1 minutes late"
+msgstr[0] "%1 Minute Verspätung"
+msgstr[1] "%1 Minuten Verspätung"
+
+#: ../contents/ui/Tr.qml:36
+msgid "line %1"
+msgstr "Linie %1"
+
+#: ../contents/ui/Tr.qml:37
+msgid "to %1"
+msgstr "nach %1"
+
+#: ../contents/ui/Tr.qml:38
+msgid "platform %1"
+msgstr "Gleis %1"
+
+#: ../contents/ui/Tr.qml:42
+msgid "Error: %1"
+msgstr "Fehler: %1"
+
+#: ../contents/ui/Tr.qml:43
+msgid ""
+"Credentials rejected (HTTP %1). Check client ID, API key and subscription."
+msgstr "Zugangsdaten abgelehnt (HTTP %1). Client-ID, API-Key und Abo prüfen."
+
+#: ../contents/ui/Tr.qml:44
+msgid "Too many requests (HTTP 429). Increase the refresh interval."
+msgstr "Zu viele Anfragen (HTTP 429). Aktualisierungsintervall erhöhen."
+
+#: ../contents/ui/Tr.qml:45
+msgid "No connection"
+msgstr "Keine Verbindung"
+
+#: ../contents/ui/Tr.qml:46
+msgid "Request failed: HTTP %1"
+msgstr "Fehler beim Abruf: HTTP %1"
+
+#: ../contents/ui/configGeneral.qml:72
+msgid ""
+"Stored in the system keyring (e.g. KDE Wallet). Leave the field empty to "
+"keep the key."
+msgstr ""
+"Im Passwortspeicher des Systems abgelegt (z. B. KDE Wallet). Feld leer "
+"lassen, um den Key zu behalten."
+
+#: ../contents/ui/configGeneral.qml:74
+msgid ""
+"“secret-tool” was not found. The key will be stored in the Plasma "
+"configuration (plain text). To use the system keyring, install the package "
+"libsecret-tools (or libsecret)."
+msgstr ""
+"„secret-tool“ nicht gefunden – der Key wird in der Plasma-Konfiguration "
+"gespeichert (Klartext). Für den Passwortspeicher des Systems das Paket "
+"libsecret-tools (bzw. libsecret) installieren."
+
+#: ../contents/ui/configGeneral.qml:77
+msgid ""
+"The key will be stored in the system keyring. If the keyring is not "
+"reachable, it stays in the Plasma configuration (plain text)."
+msgstr ""
+"Wird beim Speichern im Passwortspeicher des Systems abgelegt; ist dieser "
+"nicht erreichbar, bleibt der Key in der Plasma-Konfiguration (Klartext)."
+
+#: ../contents/ui/configGeneral.qml:102
+msgid "Please enter client ID and API key first."
+msgstr "Bitte zuerst Client-ID und API-Key eintragen."
+
+#: ../contents/ui/configGeneral.qml:111
+msgid "Searching …"
+msgstr "Suche …"
+
+#: ../contents/ui/configGeneral.qml:117
+msgid "%1 match. Please choose one."
+msgid_plural "%1 matches. Please choose one."
+msgstr[0] "%1 Treffer. Bitte auswählen."
+msgstr[1] "%1 Treffer. Bitte auswählen."
+
+#: ../contents/ui/configGeneral.qml:118
+msgid "No stop found."
+msgstr "Keine Haltestelle gefunden."
+
+#: ../contents/ui/configGeneral.qml:129
+msgid "Access:"
+msgstr "Zugang:"
+
+#: ../contents/ui/configGeneral.qml:131
+msgid ""
+"Available free of charge at developers.deutschebahn.com\n"
+"(create an application and subscribe to “OpenBoards” and “StaDa”)"
+msgstr ""
+"Kostenlos erhältlich auf developers.deutschebahn.com\n"
+"(Anwendung anlegen, „OpenBoards“ und „StaDa“ abonnieren)"
+
+#: ../contents/ui/configGeneral.qml:136
+msgid "Client ID:"
+msgstr "Client-ID:"
+
+#: ../contents/ui/configGeneral.qml:137
+msgid "Client ID"
+msgstr "Client-ID"
+
+#: ../contents/ui/configGeneral.qml:142
+msgid "API key:"
+msgstr "API-Key:"
+
+#: ../contents/ui/configGeneral.qml:143
+msgid "API key"
+msgstr "API-Key"
+
+#: ../contents/ui/configGeneral.qml:145
+msgid "••••••••  (stored in the system keyring)"
+msgstr "••••••••  (im Passwortspeicher gespeichert)"
+
+#: ../contents/ui/configGeneral.qml:159
+msgid "Search stop:"
+msgstr "Haltestelle suchen:"
+
+#: ../contents/ui/configGeneral.qml:163
+msgid "Search stop"
+msgstr "Haltestelle suchen"
+
+#: ../contents/ui/configGeneral.qml:164
+msgid "Currently set: %1. Enter a name and press Enter or click Search."
+msgstr ""
+"Aktuell eingestellt: %1. Namen eingeben und Enter drücken oder auf Suchen "
+"klicken."
+
+#: ../contents/ui/configGeneral.qml:171
+msgid "Search"
+msgstr "Suchen"
+
+#: ../contents/ui/configGeneral.qml:186
+msgid "Matches:"
+msgstr "Treffer:"
+
+#: ../contents/ui/configGeneral.qml:206
+msgid "%1, currently selected"
+msgstr "%1, aktuell ausgewählt"
+
+#: ../contents/ui/configGeneral.qml:211
+msgid "“%1” selected. Save with “Apply” or “OK”."
+msgstr "„%1“ ausgewählt. Mit „Anwenden“ oder „OK“ speichern."
+
+#: ../contents/ui/configGeneral.qml:220
+msgid "Current:"
+msgstr "Aktuell:"
+
+#: ../contents/ui/configGeneral.qml:223
+msgid "Current stop: %1"
+msgstr "Aktuelle Haltestelle: %1"
+
+#: ../contents/ui/configGeneral.qml:230
+msgid "Only these lines:"
+msgstr "Nur diese Linien:"
+
+#: ../contents/ui/configGeneral.qml:231
+msgid "Only these lines"
+msgstr "Nur diese Linien"
+
+#: ../contents/ui/configGeneral.qml:232
+msgid "Separate several lines with commas; empty means all"
+msgstr "Mehrere Linien mit Komma trennen, leer bedeutet alle"
+
+#: ../contents/ui/configGeneral.qml:233
+msgid "e.g. S1, RB 33 (empty = all)"
+msgstr "z. B. S1, RB 33 (leer = alle)"
+
+#: ../contents/ui/configGeneral.qml:238
+msgid "Only trains via/to:"
+msgstr "Nur Züge über/nach:"
+
+#: ../contents/ui/configGeneral.qml:239
+msgid "Only trains via or to"
+msgstr "Nur Züge über oder nach"
+
+#: ../contents/ui/configGeneral.qml:240
+msgid ""
+"Separate several stops with commas; part of a name is enough; empty means all"
+msgstr ""
+"Mehrere Haltestellen mit Komma trennen, ein Teil des Namens reicht, leer "
+"bedeutet alle"
+
+#: ../contents/ui/configGeneral.qml:241
+msgid "e.g. München Hbf, Freising (empty = all)"
+msgstr "z. B. München Hbf, Freising (leer = alle)"
+
+#: ../contents/ui/configGeneral.qml:245
+msgid ""
+"Separate several entries with commas. For stops, part of the name is enough."
+msgstr ""
+"Mehrere Einträge mit Komma trennen. Bei den Halten reicht ein Teil des "
+"Namens."
+
+#: ../contents/ui/configGeneral.qml:254
+msgid "Number of departures (max.):"
+msgstr "Anzahl Abfahrten (max.):"
+
+#: ../contents/ui/configGeneral.qml:255
+msgid "Number of departures, maximum"
+msgstr "Anzahl Abfahrten, maximal"
+
+#: ../contents/ui/configGeneral.qml:261
+msgid "Refresh (sec.):"
+msgstr "Aktualisierung (Sek.):"
+
+#: ../contents/ui/configGeneral.qml:262
+msgid "Refresh interval in seconds"
+msgstr "Aktualisierung in Sekunden"
+
+#: ../contents/ui/configGeneral.qml:268
+msgid ""
+"At least 60 s. Each refresh sends 4 requests to the DB API (limit: 10 per "
+"second)."
+msgstr ""
+"Mindestens 60 s. Jeder Abruf sendet 4 Anfragen an die DB-API (Limit: 10 pro "
+"Sekunde)."
+
+#: ../contents/ui/main.qml:23 ../contents/ui/main.qml:253
+msgid "Loading …"
+msgstr "Lade …"
+
+#: ../contents/ui/main.qml:45 ../contents/ui/main.qml:334
+#: ../contents/ui/main.qml:369
+msgid "Bahn Abfahrten"
+msgstr "Bahn Abfahrten"
+
+#: ../contents/ui/main.qml:46 ../contents/ui/main.qml:574
+msgid "Updated: %1"
+msgstr "Stand: %1"
+
+#: ../contents/ui/main.qml:93
+msgid ""
+"The API key could not be read from the system keyring (%1). Please enter it "
+"again in the settings."
+msgstr ""
+"Der API-Key konnte nicht aus dem Passwortspeicher des Systems gelesen werden "
+"(%1). Bitte in den Einstellungen neu eintragen."
+
+#: ../contents/ui/main.qml:126
+msgid "Loading API key …"
+msgstr "Lade API-Key …"
+
+#: ../contents/ui/main.qml:127
+msgid "Please enter client ID and API key in the settings."
+msgstr "Bitte Client-ID und API-Key in den Einstellungen eintragen."
+
+#: ../contents/ui/main.qml:131
+msgid "No stop selected"
+msgstr "Keine Haltestelle ausgewählt"
+
+#: ../contents/ui/main.qml:148 ../contents/ui/main.qml:154
+msgid "Loading … (%1/%2)"
+msgstr "Lade … (%1/%2)"
+
+#: ../contents/ui/main.qml:200
+msgid "No matching departures in the next hours. Check your filter."
+msgstr "Keine passenden Abfahrten in den nächsten Stunden. Filter prüfen."
+
+#: ../contents/ui/main.qml:201
+msgid "No departures in the next hours."
+msgstr "Keine Abfahrten in den nächsten Stunden."
+
+#: ../contents/ui/main.qml:204
+msgid "Processing failed: %1"
+msgstr "Auswertung fehlgeschlagen: %1"
+
+#: ../contents/ui/main.qml:221
+msgid "No response from the DB API after 30 s. Please check your connection."
+msgstr "Keine Antwort der DB-API nach 30 s. Verbindung prüfen."
+
+#: ../contents/ui/main.qml:281
+msgid "%1 of %2 departures (preview until %3)"
+msgstr "%1 von %2 Abfahrten (Vorschau bis %3)"
+
+#: ../contents/ui/main.qml:334
+msgid "%1: show departures"
+msgstr "%1: Abfahrten anzeigen"
+
+#: ../contents/ui/main.qml:376 ../contents/ui/main.qml:378
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#: ../contents/ui/main.qml:377
+msgid "Reloads the departures"
+msgstr "Lädt die Abfahrten neu"
+
+#: ../contents/ui/main.qml:386 ../contents/ui/main.qml:388
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: ../contents/ui/main.qml:387
+msgid "Opens the settings of this widget"
+msgstr "Öffnet die Einstellungen dieses Widgets"
+
+#: ../contents/ui/main.qml:397
+msgid "Keep open"
+msgstr "Offen halten"
+
+#: ../contents/ui/main.qml:399
+msgid "Keeps the window open when you work in another application"
+msgstr "Hält das Fenster offen, wenn du in einer anderen Anwendung arbeitest"
+
+#: ../contents/ui/main.qml:421
+msgid "Departures %1"
+msgstr "Abfahrten %1"
+
+#: ../contents/ui/main.qml:576
+msgid "Filter active"
+msgstr "Filter aktiv"
+
+#: ../contents/ui/main.qml:577
+msgid "Data: Deutsche Bahn"
+msgstr "Daten: Deutsche Bahn"

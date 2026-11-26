@@ -1,0 +1,22 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "io.github.codebyado.bahnabfahrten",
+    "Name": "Bahn Abfahrten",
+    "Description": "Departures and delays for stops in Germany (DB OpenBoards API)",
+    "Icon": "/icons/bahnabfahrten.svg",
+    "Category": "Online Services",
+    "Authors": [
+      {
+        "Name": "ADO"
+      }
+    ],
+    "Version": "5.0.9",
+    "License": "GPL-3.0-or-later",
+    "Website": "https://github.com/codebyADO/plasma-bahn-abfahrten",
+    "BugReportUrl": "https://github.com/codebyADO/plasma-bahn-abfahrten/issues",
+    "Copyright": "Data: Deutsche Bahn (DB API Marketplace). Unofficial, not affiliated with Deutsche Bahn.",
+    "Description[de]": "Abfahrtszeiten und Verspätungen für Haltestellen in Deutschland (DB OpenBoards API)"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" width="22" height="22">
+  <!--
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Monochrome symbol: front of a train. The widget draws it as a mask in the text colour of the
+    Plasma theme (Kirigami.Icon, isMask), so it follows light and dark themes. The colour below is
+    only used when the file is opened on its own.
+  -->
+  <defs>
+    <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color: #232629; }</style>
+  </defs>
+  <g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- car body -->
+    <rect x="5.2" y="2.2" width="11.6" height="14" rx="3"/>
+    <!-- bogies / rails -->
+    <path d="M7.5 16.2 L5.2 19.8 M14.5 16.2 L16.8 19.8"/>
+  </g>
+  <g class="ColorScheme-Text" fill="currentColor" stroke="none">
+    <!-- windscreen -->
+    <rect x="7.6" y="5" width="6.8" height="4.2" rx="1.1"/>
+    <!-- headlights -->
+    <circle cx="8.2" cy="12.6" r="1.15"/>
+    <circle cx="13.8" cy="12.6" r="1.15"/>
+  </g>
+</svg>

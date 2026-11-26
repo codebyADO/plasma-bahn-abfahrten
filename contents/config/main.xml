@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="clientId" type="String"><default></default></entry>
+    <!-- Fallback / transfer only: normally the key lives in the system keyring (secret-tool) and this field is empty. -->
+    <entry name="apiKey" type="String"><default></default></entry>
+    <entry name="stopEva" type="String"><default>8000261</default></entry>
+    <entry name="stopName" type="String"><default>München Hbf</default></entry>
+    <entry name="maxResults" type="Int"><default>8</default></entry>
+    <entry name="refreshSeconds" type="Int"><default>300</default></entry>
+    <entry name="filterLines" type="String"><default></default></entry>
+    <entry name="filterStops" type="String"><default></default></entry>
+    <!-- Popup stays open when it loses focus ("Keep open" button) -->
+    <entry name="pin" type="Bool"><default>false</default></entry>
+  </group>
+</kcfg>

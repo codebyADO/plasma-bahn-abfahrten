@@ -1,0 +1,379 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is distributed under the same license as the package (GPL-3.0-or-later).
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.codebyado.bahnabfahrten\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 19:41+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: ../contents/config/config.qml:8
+msgid "General"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:13
+msgctxt ""
+"ISO 639-2 language code for the messages of the DB API (deu = German, eng = "
+"English); keep eng if the language is not offered by the DB"
+msgid "eng"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:18
+msgid "Reason: %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:19
+msgid "Notice: %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:20
+msgid "Replacement service"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:21
+msgid "Destination changed: %1 instead of %2"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:22
+msgid "Platform changed: %1 instead of %2"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:23
+msgid "Stop cancelled: %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:24
+msgid "Further disruption possible later on the route"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:25
+msgid "%1 (cancelled)"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:28
+msgid "on time"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:29
+msgid "cancelled"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:30
+msgctxt "abbreviation of platform in the departure list"
+msgid "Pl. %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:33
+msgid "Departure at %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:34
+msgid "expected at %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:35
+msgid "%1 minute late"
+msgid_plural "%1 minutes late"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../contents/ui/Tr.qml:36
+msgid "line %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:37
+msgid "to %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:38
+msgid "platform %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:42
+msgid "Error: %1"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:43
+msgid ""
+"Credentials rejected (HTTP %1). Check client ID, API key and subscription."
+msgstr ""
+
+#: ../contents/ui/Tr.qml:44
+msgid "Too many requests (HTTP 429). Increase the refresh interval."
+msgstr ""
+
+#: ../contents/ui/Tr.qml:45
+msgid "No connection"
+msgstr ""
+
+#: ../contents/ui/Tr.qml:46
+msgid "Request failed: HTTP %1"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:72
+msgid ""
+"Stored in the system keyring (e.g. KDE Wallet). Leave the field empty to "
+"keep the key."
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:74
+msgid ""
+"“secret-tool” was not found. The key will be stored in the Plasma "
+"configuration (plain text). To use the system keyring, install the package "
+"libsecret-tools (or libsecret)."
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:77
+msgid ""
+"The key will be stored in the system keyring. If the keyring is not "
+"reachable, it stays in the Plasma configuration (plain text)."
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:102
+msgid "Please enter client ID and API key first."
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:111
+msgid "Searching …"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:117
+msgid "%1 match. Please choose one."
+msgid_plural "%1 matches. Please choose one."
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../contents/ui/configGeneral.qml:118
+msgid "No stop found."
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:129
+msgid "Access:"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:131
+msgid ""
+"Available free of charge at developers.deutschebahn.com\n"
+"(create an application and subscribe to “OpenBoards” and “StaDa”)"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:136
+msgid "Client ID:"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:137
+msgid "Client ID"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:142
+msgid "API key:"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:143
+msgid "API key"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:145
+msgid "••••••••  (stored in the system keyring)"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:159
+msgid "Search stop:"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:163
+msgid "Search stop"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:164
+msgid "Currently set: %1. Enter a name and press Enter or click Search."
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:171
+msgid "Search"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:186
+msgid "Matches:"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:206
+msgid "%1, currently selected"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:211
+msgid "“%1” selected. Save with “Apply” or “OK”."
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:220
+msgid "Current:"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:223
+msgid "Current stop: %1"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:230
+msgid "Only these lines:"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:231
+msgid "Only these lines"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:232
+msgid "Separate several lines with commas; empty means all"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:233
+msgid "e.g. S1, RB 33 (empty = all)"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:238
+msgid "Only trains via/to:"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:239
+msgid "Only trains via or to"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:240
+msgid ""
+"Separate several stops with commas; part of a name is enough; empty means all"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:241
+msgid "e.g. München Hbf, Freising (empty = all)"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:245
+msgid ""
+"Separate several entries with commas. For stops, part of the name is enough."
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:254
+msgid "Number of departures (max.):"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:255
+msgid "Number of departures, maximum"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:261
+msgid "Refresh (sec.):"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:262
+msgid "Refresh interval in seconds"
+msgstr ""
+
+#: ../contents/ui/configGeneral.qml:268
+msgid ""
+"At least 60 s. Each refresh sends 4 requests to the DB API (limit: 10 per "
+"second)."
+msgstr ""
+
+#: ../contents/ui/main.qml:23 ../contents/ui/main.qml:253
+msgid "Loading …"
+msgstr ""
+
+#: ../contents/ui/main.qml:45 ../contents/ui/main.qml:334
+#: ../contents/ui/main.qml:369
+msgid "Bahn Abfahrten"
+msgstr ""
+
+#: ../contents/ui/main.qml:46 ../contents/ui/main.qml:574
+msgid "Updated: %1"
+msgstr ""
+
+#: ../contents/ui/main.qml:93
+msgid ""
+"The API key could not be read from the system keyring (%1). Please enter it "
+"again in the settings."
+msgstr ""
+
+#: ../contents/ui/main.qml:126
+msgid "Loading API key …"
+msgstr ""
+
+#: ../contents/ui/main.qml:127
+msgid "Please enter client ID and API key in the settings."
+msgstr ""
+
+#: ../contents/ui/main.qml:131
+msgid "No stop selected"
+msgstr ""
+
+#: ../contents/ui/main.qml:148 ../contents/ui/main.qml:154
+msgid "Loading … (%1/%2)"
+msgstr ""
+
+#: ../contents/ui/main.qml:200
+msgid "No matching departures in the next hours. Check your filter."
+msgstr ""
+
+#: ../contents/ui/main.qml:201
+msgid "No departures in the next hours."
+msgstr ""
+
+#: ../contents/ui/main.qml:204
+msgid "Processing failed: %1"
+msgstr ""
+
+#: ../contents/ui/main.qml:221
+msgid "No response from the DB API after 30 s. Please check your connection."
+msgstr ""
+
+#: ../contents/ui/main.qml:281
+msgid "%1 of %2 departures (preview until %3)"
+msgstr ""
+
+#: ../contents/ui/main.qml:334
+msgid "%1: show departures"
+msgstr ""
+
+#: ../contents/ui/main.qml:376 ../contents/ui/main.qml:378
+msgid "Refresh"
+msgstr ""
+
+#: ../contents/ui/main.qml:377
+msgid "Reloads the departures"
+msgstr ""
+
+#: ../contents/ui/main.qml:386 ../contents/ui/main.qml:388
+msgid "Settings"
+msgstr ""
+
+#: ../contents/ui/main.qml:387
+msgid "Opens the settings of this widget"
+msgstr ""
+
+#: ../contents/ui/main.qml:397
+msgid "Keep open"
+msgstr ""
+
+#: ../contents/ui/main.qml:399
+msgid "Keeps the window open when you work in another application"
+msgstr ""
+
+#: ../contents/ui/main.qml:421
+msgid "Departures %1"
+msgstr ""
+
+#: ../contents/ui/main.qml:576
+msgid "Filter active"
+msgstr ""
+
+#: ../contents/ui/main.qml:577
+msgid "Data: Deutsche Bahn"
+msgstr ""
