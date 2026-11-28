@@ -94,6 +94,17 @@ Feld „API key“ an, welcher Fall gerade zutrifft.
 
 ## Installation
 
+### Über den KDE Store (am einfachsten)
+
+1. Rechtsklick auf Desktop oder Panel, **„Miniprogramme hinzufügen oder verwalten“**.
+2. Im Fenster „Miniprogramme“ auf **„Neue holen …“** klicken (Plasma vor 6.2: **„Neue Miniprogramme holen …“**), dann
+   auf **„Neue Miniprogramme herunterladen“**.
+3. Nach **„Bahn Abfahrten“** suchen und auf **„Installieren“** klicken.
+
+Die Seite im Store: <https://store.kde.org/p/2382928/>. Im Store veröffentlichte Updates werden auf demselben Weg angeboten.
+
+### Mit Datei oder Ordner
+
 Entweder mit der heruntergeladenen `.plasmoid`-Datei (`kpackagetool6 --type Plasma/Applet --install <Datei>.plasmoid`,
 für ein Update `--upgrade` statt `--install`) oder aus dem entpackten Ordner: Im Ordner, der
 `io.github.codebyado.bahnabfahrten` enthält, ausführen:
@@ -106,8 +117,10 @@ kpackagetool6 --type Plasma/Applet --install io.github.codebyado.bahnabfahrten
 kpackagetool6 --type Plasma/Applet --upgrade io.github.codebyado.bahnabfahrten
 ```
 
-Danach das Widget hinzufügen: Rechtsklick auf Desktop oder Panel, **„Miniprogramm hinzufügen oder verwalten“**, dort nach
-**„Bahn Abfahrten“** suchen und auf den Desktop oder ins Panel ziehen.
+### Das Widget hinzufügen
+
+Rechtsklick auf Desktop oder Panel, **„Miniprogramme hinzufügen oder verwalten“**,
+dort nach **„Bahn Abfahrten“** suchen und auf den Desktop oder ins Panel ziehen.
 
 Nach einem Update zeigt Plasma manchmal noch die alte Version. Dann hilft ein Neustart der Shell:
 

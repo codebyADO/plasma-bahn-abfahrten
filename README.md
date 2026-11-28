@@ -90,6 +90,17 @@ applies.
 
 ## Installation
 
+### From the KDE Store (easiest)
+
+1. Right-click the desktop or a panel and choose **"Add or Manage Widgets…"**.
+2. In the widget window click **"Get New…"** (Plasma before 6.2: **"Get New Widgets…"**), then
+   **"Download New Plasma Widgets"**.
+3. Search for **"Bahn Abfahrten"** and click **"Install"**.
+
+The store page is <https://store.kde.org/p/2382928/>. Updates published in the store are offered the same way.
+
+### From a file or folder
+
 Either from the downloaded `.plasmoid` file (`kpackagetool6 --type Plasma/Applet --install <file>.plasmoid`,
 replace `--install` by `--upgrade` for an update), or from the unpacked folder: in the folder that contains
 `io.github.codebyado.bahnabfahrten`, run:
@@ -102,7 +113,9 @@ kpackagetool6 --type Plasma/Applet --install io.github.codebyado.bahnabfahrten
 kpackagetool6 --type Plasma/Applet --upgrade io.github.codebyado.bahnabfahrten
 ```
 
-Then add the widget: right-click the desktop or a panel, choose **"Add or Manage Widgets"** (older Plasma versions: "Add Widgets"), search for
+### Adding the widget
+
+Right-click the desktop or a panel, choose **"Add or Manage Widgets…"** (older Plasma versions: "Add Widgets…"), search for
 **"Bahn Abfahrten"** and drag it onto the desktop or into the panel.
 
 After an update Plasma sometimes still shows the old version. Restarting the shell helps:
