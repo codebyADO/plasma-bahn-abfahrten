@@ -101,7 +101,7 @@ Feld „API key“ an, welcher Fall gerade zutrifft.
    auf **„Neue Miniprogramme herunterladen“**.
 3. Nach **„Bahn Abfahrten“** suchen und auf **„Installieren“** klicken.
 
-Die Seite im Store: <https://store.kde.org/p/2382928/>. Im Store veröffentlichte Updates werden auf demselben Weg angeboten.
+Das Widget gibt es auch auf der Store-Seite: <https://store.kde.org/p/2382928/>
 
 ### Mit Datei oder Ordner
 

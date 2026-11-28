@@ -97,7 +97,7 @@ applies.
    **"Download New Plasma Widgets"**.
 3. Search for **"Bahn Abfahrten"** and click **"Install"**.
 
-The store page is <https://store.kde.org/p/2382928/>. Updates published in the store are offered the same way.
+The widget is also available on its store page: <https://store.kde.org/p/2382928/>
 
 ### From a file or folder
 
