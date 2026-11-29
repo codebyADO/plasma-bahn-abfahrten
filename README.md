@@ -29,6 +29,8 @@ because the DB only provides it in German (see [Languages](#languages)).
 - **Departure board** for any stop you choose: planned departure, actual time with the delay in
   minutes, line, destination and platform.
 - **Colour and text:** on time is green, a small delay orange, 5 minutes or more and cancellations red.
+  "scheduled" (plain text colour) means the API delivers no real-time data for that departure, so the
+  widget does not claim it is on time.
   Cancellations also appear as text ("cancelled") and the planned time is struck through, so colour is
   never the only information. Changed destinations and platforms are highlighted.
 - **Coupled trains** (split/join services) with the same departure time and platform but different
@@ -45,7 +47,9 @@ because the DB only provides it in German (see [Languages](#languages)).
 - **Filters:** only certain lines (e.g. `S1, RB 33`) and/or only trains going via or to certain stops
   (part of a name is enough).
 - **Number of departures** (maximum) and **refresh interval** are configurable.
-- **Two-hour preview:** if the list shows fewer departures than configured, the footer says how far the
+- **Preview of two hours, up to twelve if needed:** the widget always loads the next two hours. If the list
+  is shorter than configured (typically because of a filter, e.g. a train that only runs every hour), it
+  automatically loads further time windows, up to twelve hours ahead. The footer says how far the
   preview reaches. Trains that have left drop off the list every minute, without a new request.
 - **Gentle on the API:** the widget only queries while the popup is open (see
   [Security and privacy](#security-and-privacy)).
@@ -160,7 +164,7 @@ secret-tool clear service io.github.codebyado.bahnabfahrten account apikey    # 
 | "Credentials rejected (HTTP …)" | Client ID or API key are wrong, or the application has not subscribed to "OpenBoards" or "StaDa". |
 | "Too many requests (HTTP 429)" | The DB limit was exceeded. Increase the interval. |
 | "No connection" / "No response from the DB API after 30 s" | Network problem, or the DB server is unreachable. |
-| "No departures in the next hours." | According to the API nothing departs there within the preview (two hours). |
+| "No departures in the next hours." | According to the API nothing departs there within the preview (up to twelve hours). |
 | "No matching departures … Check your filter." | There are departures, but none matches the filter. |
 | "The API key could not be read from the system keyring …" | The password store is locked or unreachable. Enter the key again in the settings. |
 
@@ -212,7 +216,10 @@ from the configuration only after it has been written and read back successfully
   address.
 - **It only queries while the popup is open** (also when it is pinned with "Keep open"). A closed widget, including its icon in a panel,
   triggers no requests. Each refresh consists of four requests (four times 30 minutes make the two-hour
-  preview). The 60-second minimum keeps the widget far below the DB limit (10 requests per second).
+  preview). If the list is too short, up to 20 more requests (in batches of five, one second apart) load
+  the later windows up to twelve hours ahead; those are reused for 20 minutes because the API
+  typically delivers no real-time data that far ahead. The 60-second minimum and the pauses between the batches keep the widget
+  below the DB limit (10 requests per second).
 - The per-minute update of the display (removing departed trains) only works on the data already
   loaded and needs no network.
 
@@ -244,7 +251,7 @@ There may still be gaps, and feedback is welcome.
   settings without a mouse right-click.
 - Each departure is read as one sentence, e.g. "Departure at 14:05, expected at 14:09, 4 minutes late,
   line S1, to Freising, platform 3" (in the interface language). A cancellation says "cancelled"
-  instead of the time, and a punctual train says "on time".
+  instead of the time, a punctual train says "on time", and a departure without real-time data says "scheduled".
 - **Every departure can be reached with Tab** (also with Up and Down arrow), so you can go through the
   list the same way whether or not there are disruptions.
 - The **footer** (last update, hint about too few departures, active filter, source) and the **status
@@ -296,8 +303,12 @@ languages later, they are used automatically.
 
 ## Known limitations
 
-- The preview reaches **two hours** ahead. For infrequent services the list may contain fewer entries
-  than configured. The footer then says how far the preview reaches.
+- The preview reaches **two hours** ahead, and up to **twelve hours** if a filter leaves too few departures.
+  For very infrequent services the list may still contain fewer entries than configured. The footer then
+  says how far the preview reaches.
+- In practice, the API delivers real-time data (delays) only for roughly the next one to two hours. This is
+  an observation, not a guaranteed property of the API. Later departures show their timetable time and
+  "scheduled".
 - A delay is only as current as the last query. The data is reloaded when you open the popup if it is
   older than the interval, and at any time with the "Refresh" button.
 - Fully cancelled trips and replacement services have not yet been tested thoroughly with real data.

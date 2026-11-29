@@ -28,6 +28,8 @@ Die Bilder passen sich dem hellen oder dunklen GitHub-Design an.
 - **Abfahrtstafel** für eine frei wählbare Haltestelle: geplante Abfahrt, tatsächliche Zeit mit
   Verspätung in Minuten, Linie, Fahrtziel und Gleis.
 - **Farben und Text:** Pünktlich ist grün, kleine Verspätung orange, ab 5 Minuten und bei Ausfall rot.
+  „planmäßig“ (normale Textfarbe) heißt, dass die API für diese Abfahrt keine Echtzeitdaten liefert.
+  Das Widget behauptet dann nicht, der Zug sei pünktlich.
   Ausfälle stehen zusätzlich als Text („fällt aus“) da und die geplante Zeit ist
   durchgestrichen. Die Farbe ist also nie die einzige Information. Geänderte Ziele und Gleise sind
   farbig hervorgehoben.
@@ -46,8 +48,10 @@ Die Bilder passen sich dem hellen oder dunklen GitHub-Design an.
 - **Filter:** nur bestimmte Linien (z. B. `S1, RB 33`) und/oder nur Züge, die über oder nach bestimmten
   Haltestellen fahren (ein Teil des Namens genügt).
 - **Anzahl der Abfahrten** (maximal) und **Aktualisierungsintervall** sind einstellbar.
-- **Vorschau von zwei Stunden:** Zeigt die Liste weniger Abfahrten als eingestellt, steht in der
-  Fußzeile, bis wann die Vorschau reicht. Bereits abgefahrene Züge verschwinden jede Minute aus der
+- **Vorschau von zwei Stunden, bei Bedarf bis zu zwölf:** Das Widget lädt immer die nächsten zwei Stunden.
+  Ist die Liste kürzer als eingestellt (meist wegen eines Filters, etwa bei einem Zug, der nur stündlich
+  fährt), lädt es automatisch weitere Zeitfenster nach, bis zu zwölf Stunden im Voraus. In der Fußzeile
+  steht, bis wann die Vorschau reicht. Bereits abgefahrene Züge verschwinden jede Minute aus der
   Liste, ohne dass dafür neu abgefragt wird.
 - **Sparsam mit der API:** Das Widget fragt nur ab, solange das Popup geöffnet ist (siehe
   [Sicherheit und Datenschutz](#sicherheit-und-datenschutz)).
@@ -165,7 +169,7 @@ secret-tool clear service io.github.codebyado.bahnabfahrten account apikey    # 
 | „Zugangsdaten abgelehnt (HTTP …)“ | Client-ID oder API-Key stimmen nicht, oder die Anwendung hat „OpenBoards“ bzw. „StaDa“ nicht abonniert. |
 | „Zu viele Anfragen (HTTP 429)“ | Das Limit der DB wurde überschritten. Intervall erhöhen. |
 | „Keine Verbindung“ / „Keine Antwort der DB-API nach 30 s“ | Netzwerkproblem oder DB-Server nicht erreichbar. |
-| „Keine Abfahrten in den nächsten Stunden.“ | In der Vorschau (zwei Stunden) fährt dort laut API nichts. |
+| „Keine Abfahrten in den nächsten Stunden.“ | In der Vorschau (bis zu zwölf Stunden) fährt dort laut API nichts. |
 | „Keine passenden Abfahrten … Filter prüfen.“ | Es gibt Abfahrten, aber keine passt zum Filter. |
 | „Der API-Key konnte nicht aus dem Passwortspeicher … gelesen werden“ | Passwortspeicher gesperrt oder nicht erreichbar. Key in den Einstellungen neu eintragen. |
 
@@ -219,8 +223,11 @@ verschoben und erst nach erfolgreichem Schreiben und Zurücklesen aus der Konfig
   Server außerdem deine IP-Adresse.
 - **Es wird nur abgefragt, solange das Popup geöffnet ist** (auch wenn es mit „Offen halten“ angeheftet ist). Ein geschlossenes Widget, auch ein
   Symbol im Panel, löst keine Abfragen aus. Jede Aktualisierung besteht aus vier Anfragen (viermal
-  30 Minuten ergeben die zwei Stunden Vorschau). Das Minimum von 60 Sekunden hält das Widget weit
-  unter dem Limit der DB (10 Anfragen pro Sekunde).
+  30 Minuten ergeben die zwei Stunden Vorschau). Ist die Liste zu kurz, laden bis zu 20 weitere
+  Anfragen (in Gruppen zu fünf, im Abstand von einer Sekunde) die späteren Zeitfenster bis zwölf Stunden
+  im Voraus. Diese werden 20 Minuten lang wiederverwendet, weil die API so weit voraus in der Regel
+  keine Echtzeitdaten liefert. Das Minimum von 60 Sekunden und die Pausen zwischen den Gruppen halten das Widget unter dem
+  Limit der DB (10 Anfragen pro Sekunde).
 - Die minütliche Aktualisierung der Anzeige (abgefahrene Züge entfernen) rechnet nur mit den schon
   geladenen Daten und braucht kein Netz.
 
@@ -253,7 +260,7 @@ ausprobiert. Es kann aber Lücken geben. Rückmeldungen sind willkommen.
   Einstellungen, ohne mit der Maus rechtsklicken zu müssen.
 - Jede Abfahrt wird als ein Satz vorgelesen, z. B. „Abfahrt um 14:05 Uhr, voraussichtlich 14:09 Uhr,
   4 Minuten Verspätung, Linie S1, nach Freising, Gleis 3“ (in der Sprache der Oberfläche). Bei
-  Ausfall steht „fällt aus“ statt der Zeit, bei Pünktlichkeit „pünktlich“.
+  Ausfall steht „fällt aus“ statt der Zeit, bei Pünktlichkeit „pünktlich“, bei einer Abfahrt ohne Echtzeitdaten „planmäßig“.
 - **Alle Abfahrten sind mit Tab erreichbar** (auch mit Pfeil nach oben und unten). Du kannst die Liste
   also immer gleich durchgehen, egal ob es Störungen gibt.
 - Auch die **Fußzeile** (Stand, Hinweis auf zu wenige Abfahrten, aktiver Filter, Quelle) und die
@@ -308,8 +315,12 @@ weitere Sprachen, werden sie automatisch genutzt.
 
 ## Bekannte Einschränkungen
 
-- Die Vorschau reicht **zwei Stunden** voraus. Bei seltenen Verbindungen kann die Liste weniger Einträge
-  enthalten als eingestellt. Die Fußzeile sagt dann, bis wann die Vorschau reicht.
+- Die Vorschau reicht **zwei Stunden** voraus, bei zu wenigen Abfahrten durch einen Filter bis zu **zwölf
+  Stunden**. Bei sehr seltenen Verbindungen kann die Liste trotzdem weniger Einträge enthalten als
+  eingestellt. Die Fußzeile sagt dann, bis wann die Vorschau reicht.
+- Nach bisherigen Beobachtungen liefert die API Echtzeitdaten (Verspätungen) nur für etwa die nächsten ein
+  bis zwei Stunden. Das ist eine Beobachtung und keine zugesicherte Eigenschaft der API. Spätere
+  Abfahrten zeigen die Fahrplanzeit und „planmäßig“.
 - Die Verspätung ist so aktuell wie die letzte Abfrage. Beim Öffnen des Popups werden die Daten neu
   geladen, wenn sie älter als das Intervall sind, und mit der Schaltfläche „Aktualisieren“ jederzeit.
 - Ausfälle ganzer Fahrten und Ersatzverkehr sind noch nicht mit echten Daten ausführlich getestet.

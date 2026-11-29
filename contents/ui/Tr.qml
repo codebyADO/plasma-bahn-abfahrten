@@ -26,6 +26,7 @@ QtObject {
 
     // ----- Rows -----
     readonly property string onTime: i18n("on time")
+    readonly property string scheduled: i18nc("shown instead of 'on time' when the DB has no real-time data for the departure yet", "scheduled")
     readonly property string cancelled: i18n("cancelled")
     function platformShort(p) { return i18nc("abbreviation of platform in the departure list", "Pl. %1", p) }
 

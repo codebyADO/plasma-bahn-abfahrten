@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  plasma_applet_io.github.codebyado.bahnabfahrten\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 22:47+0100\n"
+"POT-Creation-Date: 2026-11-29 20:07+0100\n"
 "PO-Revision-Date: 2026-11-21 20:18+0100\n"
 "Last-Translator: ADO\n"
 "Language-Team: German\n"
@@ -65,58 +65,65 @@ msgid "on time"
 msgstr "pünktlich"
 
 #: ../contents/ui/Tr.qml:29
+msgctxt ""
+"shown instead of 'on time' when the DB has no real-time data for the "
+"departure yet"
+msgid "scheduled"
+msgstr "planmäßig"
+
+#: ../contents/ui/Tr.qml:30
 msgid "cancelled"
 msgstr "fällt aus"
 
-#: ../contents/ui/Tr.qml:30
+#: ../contents/ui/Tr.qml:31
 msgctxt "abbreviation of platform in the departure list"
 msgid "Pl. %1"
 msgstr "Gl. %1"
 
-#: ../contents/ui/Tr.qml:33
+#: ../contents/ui/Tr.qml:34
 msgid "Departure at %1"
 msgstr "Abfahrt um %1 Uhr"
 
-#: ../contents/ui/Tr.qml:34
+#: ../contents/ui/Tr.qml:35
 msgid "expected at %1"
 msgstr "voraussichtlich %1 Uhr"
 
-#: ../contents/ui/Tr.qml:35
+#: ../contents/ui/Tr.qml:36
 msgid "%1 minute late"
 msgid_plural "%1 minutes late"
 msgstr[0] "%1 Minute Verspätung"
 msgstr[1] "%1 Minuten Verspätung"
 
-#: ../contents/ui/Tr.qml:36
+#: ../contents/ui/Tr.qml:37
 msgid "line %1"
 msgstr "Linie %1"
 
-#: ../contents/ui/Tr.qml:37
+#: ../contents/ui/Tr.qml:38
 msgid "to %1"
 msgstr "nach %1"
 
-#: ../contents/ui/Tr.qml:38
+#: ../contents/ui/Tr.qml:39
 msgid "platform %1"
 msgstr "Gleis %1"
 
-#: ../contents/ui/Tr.qml:42
+#: ../contents/ui/Tr.qml:43
 msgid "Error: %1"
 msgstr "Fehler: %1"
 
-#: ../contents/ui/Tr.qml:43
+#: ../contents/ui/Tr.qml:44
 msgid ""
 "Credentials rejected (HTTP %1). Check client ID, API key and subscription."
 msgstr "Zugangsdaten abgelehnt (HTTP %1). Client-ID, API-Key und Abo prüfen."
 
-#: ../contents/ui/Tr.qml:44
+#: ../contents/ui/Tr.qml:45
 msgid "Too many requests (HTTP 429). Increase the refresh interval."
 msgstr "Zu viele Anfragen (HTTP 429). Aktualisierungsintervall erhöhen."
 
-#: ../contents/ui/Tr.qml:45
+#: ../contents/ui/Tr.qml:46
 msgid "No connection"
 msgstr "Keine Verbindung"
 
-#: ../contents/ui/Tr.qml:46
+#: ../contents/ui/Tr.qml:47
 msgid "Request failed: HTTP %1"
 msgstr "Fehler beim Abruf: HTTP %1"
 
@@ -294,26 +301,27 @@ msgstr "Aktualisierung in Sekunden"
 
 #: ../contents/ui/configGeneral.qml:268
 msgid ""
-"At least 60 s. Each refresh sends 4 requests to the DB API (limit: 10 per "
-"second)."
+"At least 60 s. Each refresh sends at least 4 requests to the DB API, more if "
+"a filter leaves too few departures (limit: 10 per second)."
 msgstr ""
-"Mindestens 60 s. Jeder Abruf sendet 4 Anfragen an die DB-API (Limit: 10 pro "
-"Sekunde)."
+"Mindestens 60 s. Jeder Abruf sendet mindestens 4 Anfragen an die DB-API, bei "
+"zu wenigen Treffern durch einen Filter mehr (Limit: 10 pro Sekunde)."
 
-#: ../contents/ui/main.qml:23 ../contents/ui/main.qml:253
+#: ../contents/ui/main.qml:24 ../contents/ui/main.qml:286
+#: ../contents/ui/main.qml:348
 msgid "Loading …"
 msgstr "Lade …"
 
-#: ../contents/ui/main.qml:45 ../contents/ui/main.qml:334
-#: ../contents/ui/main.qml:369
+#: ../contents/ui/main.qml:51 ../contents/ui/main.qml:430
+#: ../contents/ui/main.qml:491
 msgid "Bahn Abfahrten"
 msgstr "Bahn Abfahrten"
 
-#: ../contents/ui/main.qml:46 ../contents/ui/main.qml:574
+#: ../contents/ui/main.qml:52 ../contents/ui/main.qml:697
 msgid "Updated: %1"
 msgstr "Stand: %1"
 
-#: ../contents/ui/main.qml:93
+#: ../contents/ui/main.qml:99
 msgid ""
 "The API key could not be read from the system keyring (%1). Please enter it "
 "again in the settings."
@@ -321,78 +329,78 @@ msgstr ""
 "Der API-Key konnte nicht aus dem Passwortspeicher des Systems gelesen werden "
 "(%1). Bitte in den Einstellungen neu eintragen."
 
-#: ../contents/ui/main.qml:126
+#: ../contents/ui/main.qml:163
 msgid "Loading API key …"
 msgstr "Lade API-Key …"
 
-#: ../contents/ui/main.qml:127
+#: ../contents/ui/main.qml:164
 msgid "Please enter client ID and API key in the settings."
 msgstr "Bitte Client-ID und API-Key in den Einstellungen eintragen."
 
-#: ../contents/ui/main.qml:131
+#: ../contents/ui/main.qml:168
 msgid "No stop selected"
 msgstr "Keine Haltestelle ausgewählt"
 
-#: ../contents/ui/main.qml:148 ../contents/ui/main.qml:154
+#: ../contents/ui/main.qml:183 ../contents/ui/main.qml:242
 msgid "Loading … (%1/%2)"
 msgstr "Lade … (%1/%2)"
 
-#: ../contents/ui/main.qml:200
+#: ../contents/ui/main.qml:287
 msgid "No matching departures in the next hours. Check your filter."
 msgstr "Keine passenden Abfahrten in den nächsten Stunden. Filter prüfen."
 
-#: ../contents/ui/main.qml:201
+#: ../contents/ui/main.qml:288
 msgid "No departures in the next hours."
 msgstr "Keine Abfahrten in den nächsten Stunden."
 
-#: ../contents/ui/main.qml:204
+#: ../contents/ui/main.qml:291
 msgid "Processing failed: %1"
 msgstr "Auswertung fehlgeschlagen: %1"
 
-#: ../contents/ui/main.qml:221
+#: ../contents/ui/main.qml:315
 msgid "No response from the DB API after 30 s. Please check your connection."
 msgstr "Keine Antwort der DB-API nach 30 s. Verbindung prüfen."
 
-#: ../contents/ui/main.qml:281
+#: ../contents/ui/main.qml:377
 msgid "%1 of %2 departures (preview until %3)"
 msgstr "%1 von %2 Abfahrten (Vorschau bis %3)"
 
-#: ../contents/ui/main.qml:334
+#: ../contents/ui/main.qml:430
 msgid "%1: show departures"
 msgstr "%1: Abfahrten anzeigen"
 
-#: ../contents/ui/main.qml:376 ../contents/ui/main.qml:378
+#: ../contents/ui/main.qml:498 ../contents/ui/main.qml:500
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: ../contents/ui/main.qml:377
+#: ../contents/ui/main.qml:499
 msgid "Reloads the departures"
 msgstr "Lädt die Abfahrten neu"
 
-#: ../contents/ui/main.qml:386 ../contents/ui/main.qml:388
+#: ../contents/ui/main.qml:508 ../contents/ui/main.qml:510
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: ../contents/ui/main.qml:387
+#: ../contents/ui/main.qml:509
 msgid "Opens the settings of this widget"
 msgstr "Öffnet die Einstellungen dieses Widgets"
 
-#: ../contents/ui/main.qml:397
+#: ../contents/ui/main.qml:519
 msgid "Keep open"
 msgstr "Offen halten"
 
-#: ../contents/ui/main.qml:399
+#: ../contents/ui/main.qml:521
 msgid "Keeps the window open when you work in another application"
 msgstr "Hält das Fenster offen, wenn du in einer anderen Anwendung arbeitest"
 
-#: ../contents/ui/main.qml:421
+#: ../contents/ui/main.qml:543
 msgid "Departures %1"
 msgstr "Abfahrten %1"
 
-#: ../contents/ui/main.qml:576
+#: ../contents/ui/main.qml:699
 msgid "Filter active"
 msgstr "Filter aktiv"
 
-#: ../contents/ui/main.qml:577
+#: ../contents/ui/main.qml:700
 msgid "Data: Deutsche Bahn"
 msgstr "Daten: Deutsche Bahn"

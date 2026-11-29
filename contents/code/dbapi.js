@@ -7,7 +7,10 @@
 var OB_BASE = "https://apis.deutschebahn.com/db-api-marketplace/apis/open-boards/v1"
 var SD_BASE = "https://apis.deutschebahn.com/db-api-marketplace/apis/station-data/v2"
 var WINDOW_MINUTES = 30      // length of an OpenBoards time window (API default)
-var WINDOW_COUNT = 4         // 4 × 30 min = 2 hours of preview
+var WINDOW_COUNT = 4         // 4 × 30 min = 2 hours of preview, fetched on every refresh
+var MAX_WINDOWS = 24         // 24 × 30 min = 12 hours: upper limit when a filter leaves too few departures
+var FAR_BATCH = 5            // later windows are fetched in batches of this size (API limit: 10 requests per second)
+var FAR_TTL_MS = 20 * 60000  // later windows (no real-time data there) are reused for this long
 var LOOKBEHIND_MINUTES = 5   // the first window starts a little in the past
 
 function pad(n) {
@@ -23,21 +26,28 @@ function isoLocal(d) {
          + (off >= 0 ? "+" : "-") + pad(Math.floor(a / 60)) + ":" + pad(a % 60)
 }
 
-// Start times of the time windows, e.g. ["…T18:55:00+01:00", "…T19:25:00+01:00", …]
-function timeWindows(nowMs) {
-    const start = new Date(nowMs - LOOKBEHIND_MINUTES * 60000)
+// Start of the first window for a base time (a little in the past, whole minutes)
+function firstWindowStart(baseMs) {
+    const start = new Date(baseMs - LOOKBEHIND_MINUTES * 60000)
     start.setSeconds(0, 0)
+    return start
+}
+
+// Start time of window number i (0-based), e.g. "2026-11-20T19:25:00+01:00"
+function windowStart(baseMs, i) {
+    return isoLocal(new Date(firstWindowStart(baseMs).getTime() + i * WINDOW_MINUTES * 60000))
+}
+
+// Start times of the windows fetched on every refresh
+function timeWindows(nowMs) {
     const out = []
-    for (let i = 0; i < WINDOW_COUNT; i++) {
-        out.push(isoLocal(new Date(start.getTime() + i * WINDOW_MINUTES * 60000)))
-    }
+    for (let i = 0; i < WINDOW_COUNT; i++) out.push(windowStart(nowMs, i))
     return out
 }
 
-// End of the last time window (this is how far the preview reaches)
-function windowsEnd(starts) {
-    const last = new Date(starts[starts.length - 1])
-    return new Date(last.getTime() + WINDOW_MINUTES * 60000)
+// End of the first `count` windows (this is how far the preview reaches)
+function windowsEnd(baseMs, count) {
+    return new Date(firstWindowStart(baseMs).getTime() + count * WINDOW_MINUTES * 60000)
 }
 
 function parseIso(s) {
@@ -121,6 +131,9 @@ function makeItem(d, names, msgs, reasons, T) {
     if (!planned) return null
     const actual = parseIso(d.time) || planned
     const cancelled = d.cancelled === true
+    // "SCHEDULE": the API delivers no real-time data (timetable time only), so "on time" would be wrong.
+    // "PREVIEW" (and anything else) carries a real-time forecast.
+    const scheduleOnly = d.timeType === "SCHEDULE"
     const delay = Math.round((actual.getTime() - planned.getTime()) / 60000)
     const showReasons = cancelled || delay >= 1
 
@@ -160,6 +173,7 @@ function makeItem(d, names, msgs, reasons, T) {
         actual: actual,
         cancelled: cancelled,
         delay: delay,
+        scheduleOnly: scheduleOnly,
         line: lineName(transport.category, transport.journeyNumber, transport.line ? transport.line.name : ""),
         direction: direction,
         directionChanged: directionChanged,
@@ -194,6 +208,7 @@ function mergeParts(parts, T) {
         actual: best.actual,
         cancelled: live.length === 0,
         delay: best.delay,
+        scheduleOnly: parts.every(p => p.scheduleOnly),
         line: lines.join("/"),
         direction: dirs.join(" / "),
         directionChanged: parts.some(p => p.directionChanged),

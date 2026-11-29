@@ -265,7 +265,7 @@ KCM.SimpleKCM {
             stepSize: 30
         }
         InfoLabel {
-            text: i18n("At least 60 s. Each refresh sends 4 requests to the DB API (limit: 10 per second).")
+            text: i18n("At least 60 s. Each refresh sends at least 4 requests to the DB API, more if a filter leaves too few departures (limit: 10 per second).")
             opacity: 0.8
             Layout.maximumWidth: Kirigami.Units.gridUnit * 24
         }

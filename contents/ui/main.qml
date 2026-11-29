@@ -13,7 +13,8 @@ PlasmoidItem {
 
     readonly property string eva: Plasmoid.configuration.stopEva
     readonly property string stopName: Plasmoid.configuration.stopName
-    // Refresh: at least 60 s; each refresh is 4 requests (API limit: 10 per second)
+    // Refresh: at least 60 s; each refresh is 4 requests, plus up to 20 more for later windows when a filter
+    // leaves too few departures (API limit: 10 per second)
     readonly property int minRefreshSeconds: 60
     readonly property int refreshMs: Math.max(minRefreshSeconds, Plasmoid.configuration.refreshSeconds) * 1000
     readonly property bool filterActive: Plasmoid.configuration.filterLines.trim() !== ""
@@ -30,6 +31,11 @@ PlasmoidItem {
     property var expandedKeys: ({})     // expanded rows, key: time|line|destination
     property string apiKey: ""          // effective API key (memory only), from the keyring or the configuration
     property var horizon: null          // end of the loaded preview (Date)
+    // Later time windows (after the first 2 hours), loaded only if the list is too short. No real-time data
+    // exists that far ahead, so they are reused for FAR_TTL_MS instead of being fetched on every refresh.
+    property var farResponses: []       // responses of windows 4, 5, … (in order)
+    property double farAnchor: 0         // base time the later windows are aligned to (0 = nothing cached)
+    property double farFetchedAt: 0
     property bool keyLoading: false
     property bool keyChecked: false     // key lookup at startup finished (avoids a brief flash of "configuration required")
     property string keyProblem: ""      // hint in case the key could not be read from the keyring
@@ -107,6 +113,8 @@ PlasmoidItem {
     // Abort running requests; their responses are ignored through `generation`
     function cancelPending() {
         generation++
+        pauseTimer.stop()
+        pauseTimer.action = null
         const old = activeRequests
         activeRequests = []
         for (const xhr of old) {
@@ -114,6 +122,35 @@ PlasmoidItem {
         }
         loading = false
         watchdog.stop()
+    }
+
+    function resetFar() {
+        farResponses = []
+        farAnchor = 0
+        farFetchedAt = 0
+    }
+
+    // Fetch the windows from..to-1 (aligned to baseMs) in parallel.
+    // done(results, failure) after all have answered; failure is null or the first error (HTTP code or text).
+    function fetchBatch(gen, stop, baseMs, from, to, done, progress) {
+        const n = to - from
+        const results = new Array(n)
+        let pending = n
+        let failure = null
+        function answered() {
+            if (gen !== root.generation) return     // aborted or replaced by a newer refresh
+            pending--
+            if (progress) progress(n - pending, n)
+            if (pending === 0) done(results, failure)
+        }
+        const reqs = []
+        for (let k = 0; k < n; k++) {
+            const idx = k
+            reqs.push(Api.fetchWindow(stop, Api.windowStart(baseMs, from + idx), Plasmoid.configuration.clientId, root.apiKey,
+                function (resp) { results[idx] = resp; answered() },
+                function (code) { if (failure === null) failure = code; answered() }))
+        }
+        if (gen === generation && loading) activeRequests = reqs
     }
 
     // force=true (Refresh button) bypasses the throttling to the configured interval.
@@ -136,41 +173,90 @@ PlasmoidItem {
         lastRefresh = Date.now()
         const gen = generation
         const stop = eva
-        const starts = Api.timeWindows(Date.now())
-        const total = starts.length
-        const windowEnd = Api.windowsEnd(starts)
-        const responses = []
-        let pending = total
-        let failure = ""
+        const now = lastRefresh
+        const nearTotal = Api.WINDOW_COUNT
+        let nearData = []
+        if (farAnchor !== 0 && now - farFetchedAt > Api.FAR_TTL_MS) resetFar()
 
         loading = true
         watchdog.restart()
-        if (departures.length === 0) statusText = i18n("Loading … (%1/%2)", 0, total)
+        if (departures.length === 0) statusText = i18n("Loading … (%1/%2)", 0, nearTotal)
 
-        function finished() {
-            if (gen !== root.generation) return     // aborted or replaced by a newer refresh
-            pending--
-            if (pending > 0) {
-                if (root.departures.length === 0 && !failure) root.statusText = i18n("Loading … (%1/%2)", total - pending, total)
-                return
-            }
+        function finishLoading(rebuildAfter) {
+            if (gen !== root.generation) return
             root.loading = false
             root.activeRequests = []
             watchdog.stop()
-            if (failure) { root.statusText = failure; return }
-            root.rawData = responses
-            root.horizon = windowEnd
+            if (rebuildAfter) root.rebuild()       // final status text (the list may stay empty)
+        }
+
+        // Show what has been loaded so far
+        function publish() {
+            root.rawData = nearData.concat(root.farResponses)
+            let end = Api.windowsEnd(now, nearTotal)
+            if (root.farResponses.length > 0) {
+                const farEnd = Api.windowsEnd(root.farAnchor, nearTotal + root.farResponses.length)
+                if (farEnd > end) end = farEnd
+            }
+            root.horizon = end
             root.updatedAt = Qt.formatTime(new Date(), "hh:mm:ss")
             root.rebuild()
         }
 
-        const reqs = []
-        starts.forEach(function (start, i) {
-            reqs.push(Api.fetchWindow(stop, start, cfg.clientId, root.apiKey,
-                function (resp) { responses[i] = resp; finished() },
-                function (code) { failure = tr.errorText(code); finished() }))
+        // Too few departures (typically because of a filter): load further windows, up to 12 hours ahead
+        function extend() {
+            if (gen !== root.generation) return
+            const farTotal = Api.MAX_WINDOWS - nearTotal
+            if (root.departures.length >= cfg.maxResults || root.farResponses.length >= farTotal) {
+                finishLoading(true)
+                return
+            }
+            if (root.farAnchor === 0) {
+                root.farAnchor = now
+                root.farFetchedAt = now
+            }
+            const from = nearTotal + root.farResponses.length
+            const to = Math.min(from + Api.FAR_BATCH, Api.MAX_WINDOWS)
+            watchdog.restart()
+            root.fetchBatch(gen, stop, root.farAnchor, from, to, function (results, failure) {
+                if (failure !== null) {        // keep what we have; the footer shows how far the preview reaches
+                    finishLoading(true)
+                    return
+                }
+                root.farResponses = root.farResponses.concat(results)
+                publish()
+                root.pause(extend)
+            })
+        }
+
+        fetchBatch(gen, stop, now, 0, nearTotal, function (results, failure) {
+            if (failure !== null) {
+                finishLoading(false)
+                root.statusText = tr.errorText(failure)
+                return
+            }
+            nearData = results
+            publish()
+            root.pause(extend)
+        }, function (answered, total) {
+            if (root.departures.length === 0) root.statusText = i18n("Loading … (%1/%2)", answered, total)
         })
-        if (gen === generation && loading) activeRequests = reqs
+    }
+
+    // Short pause between batches (API limit: 10 requests per second)
+    function pause(action) {
+        pauseTimer.action = action
+        pauseTimer.restart()
+    }
+    Timer {
+        id: pauseTimer
+        interval: 1000
+        property var action: null
+        onTriggered: {
+            const a = action
+            action = null
+            if (a) a()
+        }
     }
 
     // Rebuild the list from the last loaded data (no network), e.g. after a filter change
@@ -197,12 +283,20 @@ PlasmoidItem {
             }
             if (dropped) expandedKeys = kept
             if (departures.length) statusText = ""
+            else if (loading) statusText = i18n("Loading …")
             else statusText = filterActive ? i18n("No matching departures in the next hours. Check your filter.")
                                            : i18n("No departures in the next hours.")
         } catch (e) {
             console.warn("Bahn Abfahrten: processing error: " + e)
             statusText = i18n("Processing failed: %1", e)
         }
+    }
+
+    // Filter or number of departures changed: rebuild from the data we have; if the list is now too short,
+    // reload (this may fetch later windows)
+    function listSettingsChanged() {
+        rebuild()
+        if (departures.length < Plasmoid.configuration.maxResults) invalidate()
     }
 
     // Mark the data as stale; reload only if the popup is open
@@ -248,6 +342,7 @@ PlasmoidItem {
         function onStopEvaChanged() {
             root.cancelPending()
             root.rawData = null
+            root.resetFar()
             root.horizon = null
             root.departures = []
             root.statusText = i18n("Loading …")
@@ -255,9 +350,9 @@ PlasmoidItem {
         }
         function onClientIdChanged() { root.invalidate() }
         function onApiKeyChanged() { root.adoptConfigKey() }   // empty values are ignored
-        function onMaxResultsChanged() { root.rebuild() }
-        function onFilterLinesChanged() { root.rebuild() }
-        function onFilterStopsChanged() { root.rebuild() }
+        function onMaxResultsChanged() { root.listSettingsChanged() }
+        function onFilterLinesChanged() { root.listSettingsChanged() }
+        function onFilterStopsChanged() { root.listSettingsChanged() }
     }
 
     // ---------- Display ----------
@@ -265,12 +360,13 @@ PlasmoidItem {
     function delayColor(d) {
         if (d.cancelled || d.delay >= 5) return Kirigami.Theme.negativeTextColor
         if (d.delay >= 1) return Kirigami.Theme.neutralTextColor
+        if (d.scheduleOnly) return Kirigami.Theme.textColor        // timetable only: neither good nor bad news
         return Kirigami.Theme.positiveTextColor
     }
     function delayLabel(d) {
         if (d.cancelled) return tr.cancelled
         if (d.delay >= 1) return Qt.formatTime(d.actual, "hh:mm") + " (+" + d.delay + ")"
-        return tr.onTime
+        return d.scheduleOnly ? tr.scheduled : tr.onTime
     }
 
     // Fewer departures than configured: hint how far the preview reaches
@@ -286,7 +382,7 @@ PlasmoidItem {
         const parts = [tr.departureAt(Qt.formatTime(d.planned, "hh:mm"))]
         if (d.cancelled) parts.push(tr.cancelled)
         else if (d.delay >= 1) parts.push(tr.expectedAt(Qt.formatTime(d.actual, "hh:mm")) + ", " + tr.minutesLate(d.delay))
-        else parts.push(tr.onTime)
+        else parts.push(d.scheduleOnly ? tr.scheduled : tr.onTime)
         parts.push(tr.lineName(d.line))
         parts.push(tr.toDestination(d.direction))
         if (d.platform !== "") parts.push(tr.platformSpoken(d.platform))
@@ -539,6 +635,8 @@ PlasmoidItem {
                             colWidth: board.delayColWidth
                             text: root.delayLabel(rowItem.d)
                             color: root.delayColor(rowItem.d)
+                            // "scheduled" (no real-time data) is slightly dimmed
+                            opacity: (rowItem.d.scheduleOnly && !rowItem.d.cancelled && rowItem.d.delay < 1) ? 0.7 : 1
                             font.bold: true
                             elide: Text.ElideRight
                         }
